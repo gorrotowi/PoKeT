@@ -53,7 +53,11 @@ dependencies {
 
     // Networking
     implementation(libs.retrofit)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
     implementation(libs.moshi.kotlin)
+    implementation(libs.retrofit.converter.moshi)
+    ksp(libs.moshi.kotlin.codegen)
 
     // image loading
     implementation(libs.coil.compose)
