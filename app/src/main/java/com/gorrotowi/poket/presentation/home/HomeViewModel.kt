@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.gorrotowi.poket.domain.Result
 import com.gorrotowi.poket.domain.model.PokeItem
 import com.gorrotowi.poket.domain.repository.PokemonRepository
-import com.gorrotowi.poket.presentation.HomeState
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
@@ -16,30 +15,35 @@ class HomeViewModel(
     private val repository: PokemonRepository,
 ) : ViewModel() {
 
-    var sstate: HomeState<List<PokeItem>> by mutableStateOf(HomeState.Loading)
+    var state: HomeState<List<PokeItem>> by mutableStateOf(HomeState.Loading)
         private set
 
     fun getPokemonList() {
         viewModelScope.launch {
             repository.getPokemonList(10, 0)
                 .catch {
-
+                    state = HomeState.Error("Error")
                 }
                 .collect { result ->
-                    when (result) {
+                    state = when (result) {
                         is Result.Success<List<PokeItem>> -> {
-                            _state.value = HomeState.ShowList(result.data)
+                            if (result.data.isEmpty()) {
+                                HomeState.NoContent("No content")
+                            } else {
+                                HomeState.ShowList(result.data)
+                            }
                         }
 
                         Result.Loading -> {
-                            _state.value = HomeState.Loading
+                            HomeState.Loading
                         }
 
                         is Result.Error -> {
-
+                            HomeState.Error(result.exception.message ?: "")
                         }
                     }
                 }
         }
     }
+
 }

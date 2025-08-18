@@ -1,4 +1,4 @@
-package com.gorrotowi.poket.presentation
+package com.gorrotowi.poket.presentation.home
 
 sealed class HomeState<out T> {
     data class ShowList<T>(val data: T) : HomeState<T>()
