@@ -1,5 +1,6 @@
 package com.gorrotowi.poket.di
 
+import com.gorrotowi.poket.BuildConfig
 import com.gorrotowi.poket.data.datasource.network.pokemonlist.PokeListService
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -27,7 +28,8 @@ fun provideHttpClient(interceptor: HttpLoggingInterceptor): OkHttpClient {
 
 fun provideOkhttpLoggingInterceptor(): HttpLoggingInterceptor {
     return HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
+        level =
+            if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
     }
 }
 
