@@ -10,7 +10,7 @@ data class PokeList(
     val next: String? = null,
 
     @param:Json(name = "previous")
-    val previous: Any? = null,
+    val previous: String? = null,
 
     @param:Json(name = "count")
     val count: Int? = null,

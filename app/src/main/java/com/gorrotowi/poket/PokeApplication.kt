@@ -4,6 +4,9 @@ import android.app.Application
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import com.gorrotowi.poket.di.networkModule
+import com.gorrotowi.poket.di.repositoryModule
+import com.gorrotowi.poket.di.viewModelModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -13,7 +16,7 @@ class PokeApplication : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         startKoin {
             androidContext(this@PokeApplication)
-            modules()
+            modules(networkModule, repositoryModule, viewModelModule)
         }
     }
 
