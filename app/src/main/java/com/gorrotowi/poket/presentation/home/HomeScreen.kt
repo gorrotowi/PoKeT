@@ -7,7 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.gorrotowi.poket.domain.model.PokeItem
 import com.gorrotowi.poket.ui.list.PokemonItem
+import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
+
+@Serializable
+object HomeScreen
 
 @Composable
 fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
