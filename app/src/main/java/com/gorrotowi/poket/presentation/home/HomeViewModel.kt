@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gorrotowi.poket.domain.Result
 import com.gorrotowi.poket.domain.model.PokeItem
+import com.gorrotowi.poket.domain.model.PokemonDetailEntity
 import com.gorrotowi.poket.domain.repository.PokemonRepository
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
@@ -17,6 +18,32 @@ class HomeViewModel(
 
     var state: HomeState<List<PokeItem>> by mutableStateOf(HomeState.Loading)
         private set
+
+    var searchQueryState: List<PokeItem> by mutableStateOf(listOf<PokeItem>())
+        private set
+
+    fun searchPokemon(query: String) {
+        viewModelScope.launch {
+            repository.getPokemonDetail(query)
+                .catch { searchQueryState = listOf() }
+                .collect { result ->
+                    when (result) {
+                        is Result.Error -> {}
+                        is Result.Loading -> {}
+                        is Result.Success<PokemonDetailEntity> -> {
+                            searchQueryState = listOf(
+                                PokeItem(
+                                    result.data.id,
+                                    result.data.name,
+                                    result.data.urlImage,
+                                    result.data.types
+                                )
+                            )
+                        }
+                    }
+                }
+        }
+    }
 
     fun getPokemonList() {
         viewModelScope.launch {
@@ -45,5 +72,4 @@ class HomeViewModel(
                 }
         }
     }
-
 }
