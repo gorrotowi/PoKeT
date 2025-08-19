@@ -16,6 +16,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.toColorInt
@@ -23,11 +24,18 @@ import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
 
 @Composable
-fun PokemonHeader(id: Int, name: String, urlImage: String) {
+fun PokemonHeader(
+    id: Int,
+    name: String,
+    urlImage: String,
+    types: List<String>,
+) {
+    val mainType = types.firstOrNull()
+    val typeColor = getTypeColor(mainType ?: "normal")
 
     Box(
         modifier = Modifier
-            .background(Color.Blue)
+            .background(Color(typeColor.toColorInt()))
             .height(340.dp)
             .fillMaxWidth()
     ) {
@@ -68,4 +76,15 @@ fun PokemonHeader(id: Int, name: String, urlImage: String) {
         )
     }
 
+}
+
+@Preview
+@Composable
+private fun PokemonHeaderPrev() {
+    PokemonHeader(
+        id = 1,
+        name = "bulbasaur",
+        urlImage = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1.gif",
+        types = listOf("grass", "poison"),
+    )
 }

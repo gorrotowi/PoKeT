@@ -17,6 +17,7 @@ val networkModule = module {
     single { provideConverterFactory() }
     single { provideNetworkClient(get(), get()) }
     single { providePokeListService(get()) }
+    single { providePokemonDetailService(get()) }
     single { provideOkhttpLoggingInterceptor() }
 }
 

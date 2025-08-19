@@ -23,11 +23,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.toColorInt
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
 import com.gorrotowi.poket.domain.model.PokeItem
-import com.gorrotowi.poket.ui.getTypeColor
+import com.gorrotowi.poket.ui.TypeChip
 
 @Composable
 fun PokemonItem(pokeItem: PokeItem, onPokemonClick: (id: Int) -> Unit) {
@@ -89,7 +88,7 @@ fun PokemonItem(pokeItem: PokeItem, onPokemonClick: (id: Int) -> Unit) {
                     .spacedBy(4.dp, Alignment.End)
             ) {
                 for (type in pokeItem.types) {
-                    TypeChip(type)
+                    TypeChip(type = type)
                 }
             }
         }
@@ -97,25 +96,6 @@ fun PokemonItem(pokeItem: PokeItem, onPokemonClick: (id: Int) -> Unit) {
     }
 
 }
-
-@Composable
-private fun TypeChip(type: String) {
-    val color = getTypeColor(type).toColorInt()
-    Box(
-        modifier = Modifier
-            .background(Color(color), RoundedCornerShape(12.dp))
-            .padding(start = 6.dp, end = 6.dp)
-    ) {
-        Text(
-            type,
-            modifier = Modifier,
-            color = Color.White,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Light
-        )
-    }
-}
-
 
 @Preview
 @Composable
@@ -129,11 +109,4 @@ private fun PokemonItemPreview() {
     PokemonItem(pokeItem = pokeItem, onPokemonClick = {
         println("Click")
     })
-}
-
-@Preview
-@Composable
-private fun TypeChipPreview() {
-    val color = "grass"
-    TypeChip(type = color)
 }
