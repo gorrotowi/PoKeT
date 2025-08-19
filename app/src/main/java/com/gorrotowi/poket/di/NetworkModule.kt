@@ -1,6 +1,7 @@
 package com.gorrotowi.poket.di
 
 import com.gorrotowi.poket.BuildConfig
+import com.gorrotowi.poket.data.datasource.network.pokemondetail.PokemonDetailService
 import com.gorrotowi.poket.data.datasource.network.pokemonlist.PokeListService
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -56,4 +57,8 @@ fun provideNetworkClient(
 
 fun providePokeListService(retrofit: Retrofit): PokeListService {
     return retrofit.create(PokeListService::class.java)
+}
+
+fun providePokemonDetailService(retrofit: Retrofit): PokemonDetailService {
+    return retrofit.create(PokemonDetailService::class.java)
 }

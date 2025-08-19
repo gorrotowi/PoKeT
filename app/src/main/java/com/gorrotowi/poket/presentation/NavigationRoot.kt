@@ -28,7 +28,7 @@ fun NavigationRoot(modifier: Modifier) {
             when (key) {
                 is HomeScreenNav -> {
                     NavEntry(key = key) {
-                        HomeScreen { pokemonId ->
+                        HomeScreen() { pokemonId ->
                             backStack.add(DetailScreenNav(pokemonId))
                         }
                     }

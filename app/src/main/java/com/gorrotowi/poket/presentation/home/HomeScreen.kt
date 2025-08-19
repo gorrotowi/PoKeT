@@ -1,5 +1,8 @@
 package com.gorrotowi.poket.presentation.home
 
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,8 +16,12 @@ import org.koin.androidx.compose.koinViewModel
 @Serializable
 data object HomeScreenNav : NavKey
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = koinViewModel(), onPokemonClick: (Int) -> Unit) {
+fun HomeScreen(
+    viewModel: HomeViewModel = koinViewModel(),
+    onPokemonClick: (Int) -> Unit
+) {
 
     LaunchedEffect(Unit) {
         viewModel.getPokemonList()

@@ -6,4 +6,8 @@ import kotlinx.coroutines.flow.Flow
 
 interface PokemonRepository {
     fun getPokemonList(limit: Int, offset: Int): Flow<Result<List<PokeItem>>>
+
+    fun getPokemonDetailById(id: Int): Flow<Result<PokeItem>>
+
+    fun getPokemonDetailByName(name: String): Flow<Result<PokeItem>>
 }
