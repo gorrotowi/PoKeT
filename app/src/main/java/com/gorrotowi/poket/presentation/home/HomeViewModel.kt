@@ -20,7 +20,7 @@ class HomeViewModel(
 
     fun getPokemonList() {
         viewModelScope.launch {
-            repository.getPokemonList(10, 0)
+            repository.getPokemonList(20, 0)
                 .catch {
                     state = HomeState.Error("Error")
                 }

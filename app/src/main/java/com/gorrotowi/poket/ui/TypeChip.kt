@@ -15,12 +15,12 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.toColorInt
 
 @Composable
-fun TypeChip(type: String, size: Int = 10) {
+fun TypeChip(type: String, size: Int = 24) {
     val color = getTypeColor(type).toColorInt()
     Box(
         modifier = Modifier
             .background(Color(color), RoundedCornerShape(12.dp))
-            .padding(start = 6.dp, end = 6.dp)
+            .padding(start = 8.dp, end = 8.dp)
     ) {
         Text(
             type,

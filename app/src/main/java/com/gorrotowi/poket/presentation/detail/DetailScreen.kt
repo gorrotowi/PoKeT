@@ -88,7 +88,7 @@ private fun PokemonDetail(pokemonDetailEntity: PokemonDetailEntity) {
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+            horizontalArrangement = Arrangement.SpaceAround,
         ) {
             pokemonDetailEntity.types.forEach { type ->
                 item {

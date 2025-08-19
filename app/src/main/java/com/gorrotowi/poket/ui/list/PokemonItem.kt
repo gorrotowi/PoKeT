@@ -1,11 +1,8 @@
 package com.gorrotowi.poket.ui.list
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,7 +23,6 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
 import com.gorrotowi.poket.domain.model.PokeItem
-import com.gorrotowi.poket.ui.TypeChip
 
 @Composable
 fun PokemonItem(pokeItem: PokeItem, onPokemonClick: (id: Int) -> Unit) {
@@ -34,9 +30,10 @@ fun PokemonItem(pokeItem: PokeItem, onPokemonClick: (id: Int) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .border(2.dp, Color.Black, RoundedCornerShape(12.dp))
+//            .border(2.dp, Color.Black, RoundedCornerShape(12.dp))
             .clickable { onPokemonClick(pokeItem.pokeIndex) }
-            .padding(8.dp)
+            .padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
@@ -59,40 +56,30 @@ fun PokemonItem(pokeItem: PokeItem, onPokemonClick: (id: Int) -> Unit) {
             )
         }
 
-        Column {
-            Row {
+        Row {
+            Text(
+                modifier = Modifier
+                    .padding(8.dp)
+                    .weight(4f),
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                text = pokeItem.name
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f),
+                contentAlignment = Alignment.CenterEnd
+            ) {
                 Text(
                     modifier = Modifier
-                        .weight(4f),
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    text = pokeItem.name
+                        .background(Color.Black, RoundedCornerShape(12.dp))
+                        .padding(top = 4.dp, bottom = 4.dp, start = 8.dp, end = 8.dp),
+                    color = Color.White,
+                    textAlign = TextAlign.End,
+                    text = "#${pokeItem.pokeIndex}"
                 )
-                Box(
-                    modifier = Modifier
-                        .weight(1f),
-                    contentAlignment = Alignment.CenterEnd
-                ) {
-                    Text(
-                        modifier = Modifier
-                            .background(Color.White, RoundedCornerShape(12.dp))
-                            .padding(top = 4.dp, bottom = 4.dp, start = 8.dp, end = 8.dp),
-                        textAlign = TextAlign.End,
-                        text = "#${pokeItem.pokeIndex}"
-                    )
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement
-                    .spacedBy(4.dp, Alignment.End)
-            ) {
-                for (type in pokeItem.types) {
-                    TypeChip(type = type)
-                }
             }
         }
-
     }
 
 }
